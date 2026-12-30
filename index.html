@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="retro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="English Jornada — your personal English learning journey.">
+  <meta name="theme-color" content="#171b17">
+  <title>English Jornada | Learn English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/vocabulary.js" defer></script>
+  <script src="js/exercises.js" defer></script>
+  <script src="js/progress.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="English Jornada home">
+        <span class="brand-mark">EJ</span>
+        <span>English <strong>Jornada</strong></span>
+      </a>
+
+      <div class="sidebar-label">LEARN</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span> Dashboard</button>
+        <button class="nav-item" data-view="vocabulary"><span class="nav-icon">▤</span> Vocabulary</button>
+        <button class="nav-item" data-view="flashcards"><span class="nav-icon">▣</span> Flash cards</button>
+        <button class="nav-item" data-view="practice"><span class="nav-icon">✎</span> Practice</button>
+        <button class="nav-item" data-view="listening"><span class="nav-icon">♫</span> Listening</button>
+        <button class="nav-item" data-view="progress"><span class="nav-icon">◷</span> My progress</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="daily-tip">
+          <span class="tip-icon">✦</span>
+          <p class="eyebrow">A LITTLE REMINDER</p>
+          <p>Consistency beats perfection. Keep going!</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">E</div>
+          <div><strong>English learner</strong><span>Beginner · A1</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Your learning space <span>/</span> <strong id="pageName">Dashboard</strong></div>
+        <div class="topbar-right"><span class="level-pill">LEVEL A1</span>
+          <details class="settings-menu" id="settingsMenu"><summary aria-label="Settings" title="Settings">⚙</summary>
+            <div class="settings-popover"><p class="eyebrow">SETTINGS</p><strong>Home language</strong><p class="settings-help">Translate the home page.</p><button class="secondary-btn" id="toggleHomeLanguage" type="button">Translate Home to Portuguese</button><span class="settings-language" id="homeLanguageStatus">Current: English</span><hr class="settings-divider"><strong>Activity pages</strong><p class="settings-help">Translate navigation, instructions and controls. Quiz questions, options and explanations stay in English.</p><button class="secondary-btn" id="toggleActivityLanguage" type="button">Translate activities to Portuguese</button><span class="settings-language" id="activityLanguageStatus">Current: English</span></div>
+          </details><span class="top-avatar">E</span></div>
+      </header>
+
+      <section class="page-view active" id="dashboardView">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">MONDAY MOTIVATION, EVERY DAY</p>
+            <h1>Your journey starts <span>here.</span></h1>
+            <p class="muted">Small steps today. More confidence tomorrow.</p>
+          </div>
+          <div class="date-chip" id="todayDate"></div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="hero-tag">YOUR DAILY GOAL</span>
+            <h2>Make English<br>part of your day.</h2>
+            <p>Learn a few words, practice a little, and build a habit that lasts.</p>
+            <button class="primary-btn" data-go="practice">Start learning <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="book-illustration"><span>ABC</span><small>ENGLISH</small></div>
+            <span class="float-word word-one">hello!</span><span class="float-word word-two">learn</span>
+            <span class="spark spark-one">✦</span><span class="spark spark-two">✧</span>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">YOUR OVERVIEW</p><h2>Learning snapshot</h2></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Words learned</span><span class="stat-icon blue">▤</span></div><strong id="wordsStat">0</strong><small>Words in your collection</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Exercises completed</span><span class="stat-icon purple">✎</span></div><strong id="completedStat">0</strong><small>Keep your momentum</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Accuracy</span><span class="stat-icon green">◎</span></div><strong id="accuracyStat">—</strong><small>Your practice score</small></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">BUILD YOUR VOCABULARY</p><h2>Word of the day</h2></div><span class="pill">A1–B2 · CEFR</span></div>
+            <div class="word-card" id="wordOfDay"></div>
+            <button class="text-btn" data-go="vocabulary">Explore vocabulary <span>→</span></button>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">YOUR NEXT STEP</p><h2>Quick practice</h2></div><span class="panel-symbol">✦</span></div>
+            <p class="muted">Practice real-world English, vocabulary and tricky grammar at your level.</p>
+            <div class="practice-preview"><div class="preview-icon">?</div><div><strong>CEFR grammar challenge</strong><span>15 questions per round · Choose your level</span></div></div>
+            <button class="secondary-btn full-btn" data-go="practice">Go to practice <span>→</span></button>
+          </section>
+        </div>
+      </section>
+
+      <section class="page-view" id="vocabularyView">
+        <div class="page-intro"><p class="eyebrow">WORDS THAT OPEN DOORS</p><h1>Build your <span>vocabulary.</span></h1><p class="muted">Explore an expanding collection of words and expressions, with examples in English and Portuguese.</p></div>
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="wordSearch" type="search" placeholder="Search a word, phrase or example..." aria-label="Search vocabulary"></label>
+          <select id="vocabLevel" aria-label="Filter by CEFR level"><option value="all">All levels</option><option value="A1">A1 · Beginner</option><option value="A2">A2 · Elementary</option><option value="B1">B1 · Intermediate</option><option value="B2">B2 · Upper-intermediate</option></select>
+          <select id="categoryFilter" aria-label="Filter by category">
+            <option value="all">All categories</option><option value="Greetings">Greetings</option><option value="Everyday">Everyday</option><option value="Conversation">Conversation</option><option value="Plans">Plans</option><option value="Requests">Requests</option><option value="Food & Shopping">Food & Shopping</option><option value="Feelings">Feelings</option><option value="People">People</option><option value="Actions">Actions</option><option value="Places">Places</option><option value="Shopping">Shopping</option><option value="Money">Money</option><option value="Connectors">Connectors</option><option value="Work & Life">Work & Life</option><option value="Ideas">Ideas</option><option value="Expressions">Expressions</option><option value="Time">Time</option><option value="Grammar">Grammar</option><option value="Nature">Nature</option><option value="Frequency">Frequency</option><option value="Health">Health</option><option value="Relationships">Relationships</option><option value="Formal">Formal</option><option value="Weather">Weather</option>
+          </select>
+        </div>
+        <details class="add-vocabulary-panel">
+          <summary>＋ Add your own word or phrase</summary>
+          <form id="customVocabForm" class="custom-vocab-form">
+            <label>English word or phrase<input id="customWord" required maxlength="90" placeholder="e.g. Make the most of"></label>
+            <label>Portuguese meaning<input id="customMeaning" required maxlength="140" placeholder="e.g. Aproveitar ao máximo"></label>
+            <label>Example in English<input id="customExample" required maxlength="180" placeholder="Make the most of your time."></label>
+            <label>Example in Portuguese<input id="customExamplePt" required maxlength="180" placeholder="Aproveite seu tempo ao máximo."></label>
+            <label>Level<select id="customLevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option></select></label>
+            <label>Category<input id="customCategory" maxlength="40" value="My vocabulary"></label>
+            <button class="primary-btn" type="submit">Save to my vocabulary ↗</button>
+          </form>
+          <p class="custom-vocab-note">Your personal words are saved in this browser and added to search and flashcard sessions.</p>
+        </details>
+        <div class="vocabulary-grid" id="vocabularyGrid"></div>
+      </section>
+
+      <section class="page-view" id="practiceView">
+        <div class="page-intro"><p class="eyebrow">LEARN BY DOING</p><h1>Time to <span>practice.</span></h1><p class="muted">Choose the correct answer. Each round has 15 questions, drawn without repeating until you complete that level’s question bank.</p></div>
+        <div class="level-selector" aria-label="Choose your English level">
+          <button class="level-choice" data-level="A1"><strong>A1</strong><span>Beginner</span></button>
+          <button class="level-choice selected" data-level="A2"><strong>A2</strong><span>Elementary</span></button>
+          <button class="level-choice" data-level="B1"><strong>B1</strong><span>Intermediate</span></button>
+          <button class="level-choice" data-level="B2"><strong>B2</strong><span>Upper-intermediate</span></button>
+        </div>
+        <p class="level-description" id="levelDescription">Daily situations, past and future forms, articles and prepositions.</p>
+        <div class="review-tools"><div><strong>YOUR MISTAKE NOTEBOOK</strong><span id="reviewCount">0 questions to review</span></div><button class="secondary-btn" id="reviewMistakes" disabled>Review mistakes ↻</button></div>
+        <div class="quiz-panel" id="quizPanel"></div>
+      </section>
+
+      <section class="page-view" id="flashcardsView">
+        <div class="page-intro"><p class="eyebrow">BUILD YOUR WORD POWER</p><h1>Flash <span>cards.</span></h1><p class="muted">Read the English word and example first, then reveal the Portuguese meaning and its translated example.</p></div>
+        <p class="vocabulary-count" id="vocabularyCount"></p>
+        <div class="flashcard-controls">
+          <label>Level<select id="flashLevel"><option value="all">All levels</option><option value="A1">A1 · Beginner</option><option value="A2">A2 · Elementary</option><option value="B1">B1 · Intermediate</option><option value="B2">B2 · Upper-intermediate</option></select></label>
+          <label>Category<select id="flashCategory"><option value="all">All categories</option></select></label>
+          <label>Words per session<select id="flashQuantity"><option value="15">15 words · Short</option><option value="25" selected>25 words · Regular</option><option value="35">35 words · Extended</option><option value="50">50 words · Intensive</option><option value="75">75 words · Long</option><option value="all">All available words</option></select></label>
+          <button class="primary-btn" id="startFlashcards">Start session ↗</button>
+        </div>
+        <div class="flashcard-save-row"><span id="flashSaveStatus">Your session progress is saved automatically in this browser.</span><div><button class="secondary-btn" id="saveFlashProgress">Save progress</button><button class="secondary-btn" id="resumeFlashcards">Resume saved session</button></div></div>
+        <div class="flashcard-stage" id="flashcardStage"><div class="flashcard-empty"><div class="flashcard-symbol">▣</div><h2>Ready to train your memory?</h2><p>Choose a level, category and number of words, then start a session.</p></div></div>
+      </section>
+
+      <section class="page-view" id="listeningView">
+        <div class="page-intro"><p class="eyebrow">TRAIN YOUR EARS</p><h1>Listen and <span>repeat.</span></h1><p class="muted">Use your browser's text-to-speech voice to hear beginner English words.</p></div>
+        <div class="panel listening-panel"><div class="listen-visual">♫</div><p class="eyebrow">PRONUNCIATION PRACTICE</p><h2 id="listenWord">Hello</h2><p class="translation" id="listenTranslation">Olá</p><p class="muted" id="listenExample">Hello! How are you?</p><p class="example-translation" id="listenExamplePt">Olá! Como você está?</p><div class="listen-controls"><button class="primary-btn" id="speakButton">▶ Listen</button><button class="secondary-btn" id="nextListen">Next word ↗</button></div><p class="tiny-note">Audio availability depends on the voices installed in your browser or operating system.</p></div>
+      </section>
+
+      <section class="page-view" id="progressView">
+        <div class="page-intro"><p class="eyebrow">EVERY STEP COUNTS</p><h1>Your <span>progress.</span></h1><p class="muted">A simple overview of the work you've done in this browser.</p></div>
+        <div class="stats-grid progress-stats"><article class="stat-card"><div class="stat-top"><span>Words learned</span><span class="stat-icon blue">▤</span></div><strong id="progressWords">0</strong></article><article class="stat-card"><div class="stat-top"><span>Exercises</span><span class="stat-icon purple">✎</span></div><strong id="progressCompleted">0</strong></article><article class="stat-card"><div class="stat-top"><span>Correct answers</span><span class="stat-icon green">✓</span></div><strong id="progressCorrect">0</strong></article></div>
+        <div class="panel progress-panel"><p class="eyebrow">YOUR LEARNING HABIT</p><h2>Keep showing up.</h2><p class="muted">Your saved progress stays in this browser using local storage. It is not synced between devices yet.</p><button class="danger-btn" id="resetProgress">Reset my progress</button></div>
+      </section>
+
+      <footer class="footer"><span>English Jornada</span><span>Learn a little. Grow a lot. ✦</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
